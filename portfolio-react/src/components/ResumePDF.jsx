@@ -255,8 +255,8 @@ const styles = StyleSheet.create({
 const ResumePDF = ({ lang = 'es' }) => {
     const { personalInfo, experience, education, certifications, languages, projects } = portfolioData;
     const t = resumeTranslations[lang];
-    const phoneNumber = import.meta.env.VITE_TLPHN || '';
-    const email = import.meta.env.VITE_CONTACT_EMAIL || '';
+    const phoneNumber = import.meta.env.VITE_TLPHN || '+34 672 26 42 89';
+    const email = import.meta.env.VITE_CONTACT_EMAIL || 'angeltorija4@gmail.com';
     const githubUrl = import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0';
     const linkedinUrl = import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-sanchez-jara-84720a259/';
 
@@ -316,7 +316,7 @@ const ResumePDF = ({ lang = 'es' }) => {
                     <View style={styles.headerRight}>
                         {phoneNumber && <Link src={`tel:${phoneNumber}`} style={styles.contactRow}>{phoneNumber}</Link>}
                         {email && <Link src={`mailto:${email}`} style={styles.contactRow}>{email}</Link>}
-                        <Text style={styles.contactRow}>{personalInfo.location.label}</Text>
+                        <Text style={styles.contactRow}>{lang === 'en' ? personalInfo.location.label.replace('(España)', '(Spain)') : personalInfo.location.label}</Text>
                     </View>
                 </View>
 
@@ -344,7 +344,9 @@ const ResumePDF = ({ lang = 'es' }) => {
                                     if (comp.includes('txt')) desc = t.data.exp_txt_desc;
                                 }
 
-                                const period = exp.period.replace('Actualidad', t.labels.actualidad);
+                                const period = lang === 'en'
+                                    ? exp.period.replace('Presente', 'Present').replace('Dic', 'Dec')
+                                    : exp.period.replace('Actualidad', t.labels.actualidad);
 
                                 // Split description into bullets if it's long or contains specific markers
                                 const bullets = desc.split(/[.·]\s+/).filter(b => b.trim().length > 0);
@@ -355,7 +357,7 @@ const ResumePDF = ({ lang = 'es' }) => {
                                             <Text style={styles.itemTitle}>{exp.company}</Text>
                                             <Text style={styles.itemPeriod}>{period}</Text>
                                         </View>
-                                        <Text style={styles.itemSub}>{exp.role}</Text>
+                                        <Text style={styles.itemSub}>{lang === 'en' && exp.role === 'Arquitecto de Software' ? 'Software Architect' : exp.role}</Text>
 
                                         <View>
                                             {bullets.map((bullet, idx) => (
@@ -368,7 +370,7 @@ const ResumePDF = ({ lang = 'es' }) => {
 
                                         <Text style={styles.techStack}>
                                             <Text style={styles.techLabel}>{t.labels.tech}: </Text>
-                                            {(exp.secrets || []).join(' • ')}
+                                            {(exp.secrets || []).map(s => lang === 'en' ? ({ 'Agentes IA': 'AI Agents', 'Arquitectura Limpia': 'Clean Architecture', 'Microservicios': 'Microservices', 'Estructura de negocio': 'Business structure', 'Arquitectura de software': 'Software architecture', 'Liderazgo técnico': 'Technical leadership', 'Solvencia creativa': 'Creative problem-solving' }[s] || s) : s).join(' • ')}
                                         </Text>
                                     </View>
                                 );
@@ -385,6 +387,9 @@ const ResumePDF = ({ lang = 'es' }) => {
                                     if (proj.name.includes('Portfolio')) desc = t.data.proj_portfolio_desc;
                                     if (proj.name.includes('PetFind')) desc = t.data.proj_petfind_desc;
                                     if (proj.name.includes('Terminal')) desc = t.data.proj_terminal_desc;
+                                    if (proj.name.includes('Poor Collector')) desc = t.data.proj_poor_collector_desc;
+                                    if (proj.name.includes('Wau')) desc = t.data.proj_wau_desc;
+                                    if (proj.name.includes('Trnsprtr')) desc = t.data.proj_trnsprtr_desc;
                                 }
 
                                 return (
@@ -393,7 +398,7 @@ const ResumePDF = ({ lang = 'es' }) => {
                                         <Text style={styles.itemDesc}>{desc}</Text>
                                         <Text style={[styles.techStack, { marginTop: 2 }]}>
                                             <Text style={styles.techLabel}>{t.labels.tech}: </Text>
-                                            {(proj.tags || []).join(' • ')}
+                                            {(proj.tags || []).map(tag => lang === 'en' ? ({ 'Tiempo real': 'Real-time', 'API REST': 'REST API' }[tag] || tag) : tag).join(' • ')}
                                         </Text>
                                     </View>
                                 );
@@ -412,7 +417,7 @@ const ResumePDF = ({ lang = 'es' }) => {
                                         {cat.skills.map((skill, i) => (
                                             <React.Fragment key={i}>
                                                 {i > 0 && <Text style={{ color: '#0056b3', fontWeight: 'bold' }}> • </Text>}
-                                                <Text>{skill}</Text>
+                                                <Text>{lang === 'en' && skill === 'Agentes IA' ? 'AI Agents' : skill}</Text>
                                             </React.Fragment>
                                         ))}
                                     </Text>
@@ -431,8 +436,8 @@ const ResumePDF = ({ lang = 'es' }) => {
                             <Text style={styles.sidebarTitle}>{t.sections.languages}</Text>
                             {languages.map((l, i) => (
                                 <View key={i} style={styles.languageItem}>
-                                    <Text style={styles.languageName}>{l.name}</Text>
-                                    <Text style={styles.languageLevel}>{l.level}</Text>
+                                    <Text style={styles.languageName}>{lang === 'en' ? ({ 'Español': 'Spanish', 'Inglés': 'English' }[l.name] || l.name) : l.name}</Text>
+                                    <Text style={styles.languageLevel}>{lang === 'en' ? ({ 'Nativo': 'Native', 'B1 - Intermedio, Profesional': 'B1 - Intermediate, Professional' }[l.level] || l.level) : l.level}</Text>
                                 </View>
                             ))}
                         </View>
@@ -485,7 +490,7 @@ const ResumePDF = ({ lang = 'es' }) => {
                 </View>
 
                 <Text style={styles.footer}>
-                    {t.labels.generated} | {new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES')} | Versión 4.9.0
+                    {t.labels.generated} | {new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES')} | {lang === 'en' ? 'Version' : 'Versión'} 4.9.0
                 </Text>
             </Page>
         </Document>

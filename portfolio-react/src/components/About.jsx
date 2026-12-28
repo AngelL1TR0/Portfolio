@@ -1,15 +1,21 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { uiTranslations } from '../utils/uiTranslations';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { lazy, Suspense } from 'react';
 
 const ResumePDF = lazy(() => import('./ResumePDF'));
 
-function About() {
+function About({ lang = 'es', setLang }) {
   const { personalInfo, stats } = portfolioData;
-  const [cvLang, setCvLang] = useState('es');
+  const t = uiTranslations[lang];
+  const cvLang = lang;
+  const setCvLang = setLang;
+  const role = t.hero.role || personalInfo.role;
+  const aboutShort = t.hero.aboutShort || personalInfo.aboutShort;
+  const locationLabel = t.hero.locationLabel || personalInfo.location.label;
 
   return (
     <section id="about" className="section overflow-hidden">
@@ -27,7 +33,7 @@ function About() {
                 {personalInfo.name.split(' ')[0]} <span className="accent-text">_</span>
               </h1>
               <p className="lead fs-4 text-secondary mb-5 mono">
-                {personalInfo.aboutShort}
+                {aboutShort}
               </p>
 
               <Row className="g-3 mb-5">
@@ -41,7 +47,7 @@ function About() {
                       transition={{ delay: 0.4 + (i * 0.1) }}
                     >
                       <h3 className="accent-text fw-bold mb-0">{stat.value}</h3>
-                      <div className="text-secondary smaller mono" style={{ fontSize: '0.65rem' }}>{stat.label}</div>
+                      <div className="text-secondary smaller mono" style={{ fontSize: '0.65rem' }}>{(t.hero.statsLabels && t.hero.statsLabels[i]) || stat.label}</div>
                     </motion.div>
                   </Col>
                 ))}
@@ -71,7 +77,7 @@ function About() {
                     ))}
                   </div>
 
-                  <Suspense fallback={<button className="btn-cyber">Cargando...</button>}>
+                  <Suspense fallback={<button className="btn-cyber">{t.hero.loading}</button>}>
                     <PDFDownloadLink
                       document={<ResumePDF lang={cvLang} />}
                       fileName={`CV_Angel_Torija_${cvLang.toUpperCase()}.pdf`}
@@ -79,7 +85,7 @@ function About() {
                     >
                       {({ loading }) => (
                         <button className="btn-cyber" disabled={loading}>
-                          {loading ? '...' : `Descargar CV [${cvLang.toUpperCase()}]`}
+                          {loading ? '...' : `${t.hero.downloadCv} [${cvLang.toUpperCase()}]`}
                         </button>
                       )}
                     </PDFDownloadLink>
@@ -87,7 +93,7 @@ function About() {
                 </div>
                 <div className="d-flex align-items-center gap-2 text-secondary mono">
                   <span className="accent-text">•</span>
-                  <span style={{ color: '#00f2ff' }}>{personalInfo.location.label}</span>
+                  <span style={{ color: '#00f2ff' }}>{locationLabel}</span>
                 </div>
               </div>
             </motion.div>
@@ -111,17 +117,17 @@ function About() {
                 <div className="ms-3 mb-1">
                   name: <span className="text-success">'{personalInfo.name}'</span>,
                 </div>
-                <div className="ms-3 mb-1">role: <span className="text-success">'{personalInfo.role}'</span>,</div>
+                <div className="ms-3 mb-1">role: <span className="text-success">'{role}'</span>,</div>
                 <div className="ms-3 mb-1 d-flex flex-wrap gap-1">
                   skills: [
                   {personalInfo.skills.map((skill, i) => (
                     <span key={i} className="text-success">
-                      '{skill}'{i < personalInfo.skills.length - 1 ? ',' : ''}
+                      '{(t.hero.skills && t.hero.skills[skill]) || skill}'{i < personalInfo.skills.length - 1 ? ',' : ''}
                     </span>
                   ))}
                   ],
                 </div>
-                <div className="ms-3 mb-1">location: <span className="text-success">'{personalInfo.location.label}'</span></div>
+                <div className="ms-3 mb-1">location: <span className="text-success">'{locationLabel}'</span></div>
                 <div className="mb-2">{'}'};</div>
                 <div className="mb-2 text-secondary mono smaller animate-pulse">// ACCESS_GRANTED_Bypassing_Firewall...</div>
                 <motion.div

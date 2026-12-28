@@ -2,8 +2,10 @@ import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { uiTranslations } from '../utils/uiTranslations';
 
-function Experience() {
+function Experience({ lang = 'es' }) {
+    const t = uiTranslations[lang];
     const { experience } = portfolioData;
 
     return (
@@ -16,13 +18,13 @@ function Experience() {
                     transition={{ duration: 0.8 }}
                 >
                     <div className="mono accent-text mb-2 text-center">// system.history</div>
-                    <h2 className="mb-5">Experiencia Profesional</h2>
+                    <h2 className="mb-5">{t.experience.title}</h2>
                 </motion.div>
 
                 <Row className="justify-content-center">
                     <Col lg={8}>
                         <div className="cyber-card p-5">
-                            {experience.map((exp, i) => (
+                            {experience.map((exp, i) => { const tr = (t.experience.items && t.experience.items[exp.company]) || {}; return (
                                 <motion.div
                                     key={i}
                                     className={`exp-item${exp.isCurrent ? ' current' : ''}`}
@@ -33,29 +35,29 @@ function Experience() {
                                 >
                                     <div className="d-flex justify-content-between align-items-start mb-2 flex-column flex-md-row">
                                         <div>
-                                            <h4 className="text-white mono fw-bold mb-0">{exp.role}</h4>
+                                            <h4 className="text-white mono fw-bold mb-0">{tr.role || exp.role}</h4>
                                             <div className="d-flex align-items-center gap-2 mb-2">
                                                 <span className="accent-text mono small">{exp.company}</span>
                                                 <span className="text-secondary smaller">•</span>
-                                                <span className="text-secondary smaller mono" style={{ fontSize: '0.7rem' }}>{exp.location.label}</span>
+                                                <span className="text-secondary smaller mono" style={{ fontSize: '0.7rem' }}>{tr.locationLabel || exp.location.label}</span>
                                             </div>
                                         </div>
                                         <span className="badge bg-secondary bg-opacity-10 text-secondary mono px-3 py-2">
-                                            {exp.period}
+                                            {tr.period || exp.period}
                                         </span>
                                     </div>
                                     <p className="text-secondary mono mb-3">
-                                        {exp.description}
+                                        {tr.description || exp.description}
                                     </p>
                                     <div className="d-flex flex-wrap gap-2">
                                         {exp.secrets.map((skill, j) => (
                                             <span key={j} className="text-info smaller mono" style={{ fontSize: '0.7rem' }}>
-                                                #{skill}
+                                                #{(tr.secrets && tr.secrets[skill]) || skill}
                                             </span>
                                         ))}
                                     </div>
                                 </motion.div>
-                            ))}
+                            ); })}
                         </div>
                     </Col>
                 </Row>

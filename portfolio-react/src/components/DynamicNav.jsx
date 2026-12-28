@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { uiTranslations } from '../utils/uiTranslations';
 
-const DynamicNav = () => {
+const DynamicNav = ({ lang = 'es' }) => {
+    const t = uiTranslations[lang];
     const [hidden, setHidden] = useState(false);
     const { scrollY } = useScroll();
 
@@ -45,7 +47,7 @@ const DynamicNav = () => {
                     style={{ color: '#8892b0', fontSize: '0.85rem', fontWeight: 500 }}
                 >
                     <span>{item.icon}</span>
-                    <span className="d-none d-md-block">{item.label}</span>
+                    <span className="d-none d-md-block">{t.nav[item.href] || item.label}</span>
                 </motion.a>
             ))}
         </motion.nav>

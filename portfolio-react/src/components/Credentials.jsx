@@ -2,8 +2,10 @@ import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { uiTranslations } from '../utils/uiTranslations';
 
-const Credentials = () => {
+const Credentials = ({ lang = 'es' }) => {
+    const t = uiTranslations[lang];
     const { education, languages, certifications } = portfolioData;
 
     return (
@@ -17,7 +19,7 @@ const Credentials = () => {
                     className="text-center mb-5"
                 >
                     <div className="mono accent-text mb-2">// system.credentials</div>
-                    <h2 className="mb-0">Formación Académica</h2>
+                    <h2 className="mb-0">{t.credentials.title}</h2>
                 </motion.div>
 
                 <Row className="g-4 justify-content-center">
@@ -29,16 +31,16 @@ const Credentials = () => {
                             viewport={{ once: true }}
                         >
                             <h4 className="text-white mono mb-4 d-flex align-items-center gap-2">
-                                <span className="accent-text">01.</span> Educación
+                                <span className="accent-text">01.</span> {t.credentials.education}
                             </h4>
-                            {education.map((edu, i) => (
+                            {education.map((edu, i) => { const tr = (t.credentials.educationItems && t.credentials.educationItems[i]) || {}; return (
                                 <div key={i} className="mb-4">
                                     <div className="accent-text mono small mb-1">{edu.period}</div>
-                                    <div className="text-white fw-bold mb-1">{edu.degree}</div>
+                                    <div className="text-white fw-bold mb-1">{tr.degree || edu.degree}</div>
                                     <div className="text-secondary smaller mono">{edu.institution}</div>
-                                    <p className="text-secondary smaller mt-2 mb-0">{edu.details}</p>
+                                    <p className="text-secondary smaller mt-2 mb-0">{tr.details || edu.details}</p>
                                 </div>
-                            ))}
+                            ); })}
                         </motion.div>
                     </Col>
 
@@ -51,13 +53,13 @@ const Credentials = () => {
                             transition={{ delay: 0.2 }}
                         >
                             <h4 className="text-white mono mb-4 d-flex align-items-center gap-2">
-                                <span className="accent-text">02.</span> Idiomas
+                                <span className="accent-text">02.</span> {t.credentials.languages}
                             </h4>
-                            {languages.map((lang, i) => (
+                            {languages.map((language, i) => { const tr = (t.credentials.languageItems && t.credentials.languageItems[i]) || {}; return (
                                 <div key={i} className="mb-4">
-                                    <div className="text-white fw-bold mb-1">{lang.name}</div>
+                                    <div className="text-white fw-bold mb-1">{tr.name || language.name}</div>
                                     <div className="text-secondary smaller mono d-flex justify-content-between align-items-center">
-                                        <span>Nivel: {lang.level}</span>
+                                        <span>{t.credentials.level}: {tr.level || language.level}</span>
                                         <div className="d-flex gap-1">
                                             {[1, 2, 3, 4, 5].map(dot => (
                                                 <div
@@ -66,14 +68,14 @@ const Credentials = () => {
                                                         width: '6px',
                                                         height: '6px',
                                                         borderRadius: '50%',
-                                                        background: dot <= (lang.level === 'Nativo' ? 5 : 4) ? 'var(--accent-color)' : 'rgba(0, 242, 255, 0.1)'
+                                                        background: dot <= (language.level === 'Nativo' ? 5 : 4) ? 'var(--accent-color)' : 'rgba(0, 242, 255, 0.1)'
                                                     }}
                                                 />
                                             ))}
                                         </div>
                                     </div>
                                 </div>
-                            ))}
+                            ); })}
                         </motion.div>
                     </Col>
 

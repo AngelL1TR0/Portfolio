@@ -4,8 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { FaWhatsapp, FaGithub, FaLinkedin, FaPaperPlane } from 'react-icons/fa';
 import { portfolioData } from '../data/portfolioData';
+import { uiTranslations } from '../utils/uiTranslations';
 
-function Contact() {
+function Contact({ lang = 'es' }) {
+  const t = uiTranslations[lang];
   const [status, setStatus] = useState({ type: '', message: '' });
   const formRef = useRef();
   const { socialLinks } = portfolioData;
@@ -38,7 +40,7 @@ function Contact() {
           className="text-center mb-4"
         >
           <div className="mono accent-text small mb-1">// nex.uplink</div>
-          <h2 className="display-5 fw-bold text-white mb-0" style={{ letterSpacing: '-1px' }}>HUB_CONTACTO</h2>
+          <h2 className="display-5 fw-bold text-white mb-0" style={{ letterSpacing: '-1px' }}>{t.contact.title}</h2>
         </motion.div>
 
         <Row className="justify-content-center g-4 align-items-stretch">
@@ -59,24 +61,24 @@ function Contact() {
                   <Col md={6}>
                     <div className="mb-3">
                       <label className="mono smaller accent-text d-block mb-1">_id</label>
-                      <Form.Control name="user_name" type="text" placeholder="Tu Nombre" required />
+                      <Form.Control name="user_name" type="text" placeholder={t.contact.namePlaceholder} required />
                     </div>
                   </Col>
                   <Col md={6}>
                     <div className="mb-3">
                       <label className="mono smaller accent-text d-block mb-1">_path</label>
-                      <Form.Control name="user_email" type="email" placeholder="email@red.com" required />
+                      <Form.Control name="user_email" type="email" placeholder={t.contact.emailPlaceholder} required />
                     </div>
                   </Col>
                 </Row>
 
                 <div className="mb-4">
                   <label className="mono smaller accent-text d-block mb-1">_payload</label>
-                  <Form.Control name="message" as="textarea" rows={3} placeholder="Mensaje..." required />
+                  <Form.Control name="message" as="textarea" rows={3} placeholder={t.contact.messagePlaceholder} required />
                 </div>
 
                 <button type="submit" className="btn-cyber w-100 py-3 fw-bold" disabled={status.type === 'loading'}>
-                  {status.type === 'loading' ? '...' : <><FaPaperPlane className="me-2" /> ENVIAR_DATOS</>}
+                  {status.type === 'loading' ? '...' : <><FaPaperPlane className="me-2" /> {t.contact.send}</>}
                 </button>
 
                 <AnimatePresence>
@@ -115,7 +117,7 @@ function Contact() {
               >
                 <div className="card-icon"><FaWhatsapp /></div>
                 <div className="card-label">WhatsApp</div>
-                <div className="card-desc">Direct Transmission</div>
+                <div className="card-desc">{t.contact.whatsappDesc}</div>
               </motion.a>
 
               <motion.a
@@ -126,7 +128,7 @@ function Contact() {
               >
                 <div className="card-icon"><FaGithub /></div>
                 <div className="card-label">GitHub</div>
-                <div className="card-desc">Source Code</div>
+                <div className="card-desc">{t.contact.githubDesc}</div>
               </motion.a>
 
               <motion.a
@@ -137,7 +139,7 @@ function Contact() {
               >
                 <div className="card-icon"><FaLinkedin /></div>
                 <div className="card-label">LinkedIn</div>
-                <div className="card-desc">Pro Layer</div>
+                <div className="card-desc">{t.contact.linkedinDesc}</div>
               </motion.a>
             </motion.div>
           </Col>

@@ -82,6 +82,9 @@ export const resumeTranslations = {
             proj_portfolio_desc: "High-performance professional portfolio featuring a Master Hub aesthetic and advanced micro-interactions (Vanilla CSS & Framer Motion).",
             proj_petfind_desc: "Web platform for the pet owner community, facilitating meetups and socialization.",
             proj_terminal_desc: "Sports results visualizer with a retro 'teletext' aesthetic, fully developed in Python.",
+            proj_poor_collector_desc: "Your Pokémon collection as a stock portfolio: real-time value, price history and a comparison between what you paid and the market. In development, with a public roadmap in issues.",
+            proj_wau_desc: "Pet walks with trusted people and professionals: prices, booking, live map and a walk summary with photos. In development, with a public roadmap in issues.",
+            proj_trnsprtr_desc: "Real-time public transport, starting with Madrid and Getafe at 100% before expanding: arrivals, stops, favorites and service alerts. In development, with a public roadmap in issues.",
             // Soft Skills
             soft_skills: [
                 "Technical Leadership",
