@@ -1,0 +1,8 @@
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Entorno
+.env
+.env.local
