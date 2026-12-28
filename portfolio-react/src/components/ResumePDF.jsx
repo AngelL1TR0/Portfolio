@@ -257,8 +257,8 @@ const ResumePDF = ({ lang = 'es' }) => {
     const t = resumeTranslations[lang];
     const phoneNumber = import.meta.env.VITE_TLPHN || '';
     const email = import.meta.env.VITE_CONTACT_EMAIL || '';
-    const githubUrl = import.meta.env.VITE_GITHUB_URL || '';
-    const linkedinUrl = import.meta.env.VITE_LINKEDIN_URL || '';
+    const githubUrl = import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0';
+    const linkedinUrl = import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-sanchez-jara-84720a259/';
 
     // Helper to get clean handles from URLs
     const getHandle = (url) => (url && typeof url === 'string') ? url.replace('https://', '').replace('www.', '') : '';
