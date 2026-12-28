@@ -139,7 +139,7 @@ export const portfolioData = {
 
     socialLinks: [
         { name: 'GitHub', url: import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0', icon: '→' },
-        { name: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-sanchez-jara-84720a259/', icon: '→' },
+        { name: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija/', icon: '→' },
     ],
 
 };

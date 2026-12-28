@@ -132,7 +132,7 @@ function Contact({ lang = 'es' }) {
               </motion.a>
 
               <motion.a
-                href={import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-sanchez-jara-84720a259/'}
+                href={import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija/'}
                 target="_blank"
                 className="social-card card-linkedin card-sidebar flex-grow-1"
                 whileHover={{ x: 5 }}

@@ -258,7 +258,7 @@ const ResumePDF = ({ lang = 'es' }) => {
     const phoneNumber = import.meta.env.VITE_TLPHN || '+34 672 26 42 89';
     const email = import.meta.env.VITE_CONTACT_EMAIL || 'angeltorija4@gmail.com';
     const githubUrl = import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0';
-    const linkedinUrl = import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-sanchez-jara-84720a259/';
+    const linkedinUrl = import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija/';
 
     // Helper to get clean handles from URLs
     const getHandle = (url) => (url && typeof url === 'string') ? url.replace('https://', '').replace('www.', '') : '';
