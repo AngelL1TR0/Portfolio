@@ -21,7 +21,7 @@ function Projects() {
 
         <Row className="g-4 mt-2">
           {projects.map((project, i) => (
-            <Col key={project.id} xs={12} lg={4}>
+            <Col key={project.id} xs={12} lg={6}>
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -32,7 +32,7 @@ function Projects() {
                   <Card.Body className="d-flex flex-column p-0">
                     <div className="d-flex justify-content-between align-items-center mb-3">
                       <div className="accent-text fs-3">0{i + 1}</div>
-                      <div className="text-secondary mono small">_stable_v1.0</div>
+                      <div className="text-secondary mono small">{project.status}</div>
                     </div>
                     <Card.Title className="fw-bold mb-3 fs-4 text-white mono">{project.name}</Card.Title>
                     <Card.Text className="text-secondary mb-4 flex-grow-1">
@@ -47,7 +47,7 @@ function Projects() {
                     </div>
                     <a href={project.link} className="text-decoration-none">
                       <button className="btn-cyber w-100 py-2" style={{ fontSize: '0.8rem' }}>
-                        Explorar Fuente
+                        Ver en GitHub
                       </button>
                     </a>
                   </Card.Body>

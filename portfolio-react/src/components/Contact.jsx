@@ -119,7 +119,7 @@ function Contact() {
               </motion.a>
 
               <motion.a
-                href={import.meta.env.VITE_GITHUB_URL || '#'}
+                href={import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0'}
                 target="_blank"
                 className="social-card card-github card-sidebar flex-grow-1"
                 whileHover={{ x: 5 }}
@@ -130,7 +130,7 @@ function Contact() {
               </motion.a>
 
               <motion.a
-                href={import.meta.env.VITE_LINKEDIN_URL || '#'}
+                href={import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-84720a259/'}
                 target="_blank"
                 className="social-card card-linkedin card-sidebar flex-grow-1"
                 whileHover={{ x: 5 }}

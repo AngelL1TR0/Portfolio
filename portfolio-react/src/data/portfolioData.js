@@ -1,23 +1,23 @@
 export const portfolioData = {
     personalInfo: {
         name: import.meta.env.VITE_USER_NAME || "Angel Torija",
-        role: import.meta.env.VITE_USER_ROLE || "Full Stack Developer",
+        role: import.meta.env.VITE_USER_ROLE || "Desarrollador de software · C#/.NET y Angular",
         location: {
-            label: import.meta.env.VITE_LOCATION_LABEL || "España",
+            label: import.meta.env.VITE_LOCATION_LABEL || "Getafe, Madrid (España)",
             lat: parseFloat(import.meta.env.VITE_LOCATION_LAT) || 40.4168,
             lon: parseFloat(import.meta.env.VITE_LOCATION_LON) || -3.7038
         },
-        aboutShort: import.meta.env.VITE_BIO_SHORT || "> Diseñando el futuro a través de código limpio.",
+        aboutShort: import.meta.env.VITE_BIO_SHORT || "> Desarrollador de software en TXT (Getafe). Construyo productos completos con C#/.NET y Angular, apoyado en agentes de código. Ahora mismo estoy construyendo Poor Collector, Wau y Trnsprtr.",
         cvLink: "#",
-        skills: ["React", "Angular", "TypeScript", "C#", ".NET Core", "Java", "Spring Boot", "Web API", "SQL Server", "PostgreSQL", "Azure DevOps", "Docker", "TFS", "Git", "Agile", "Agentes IA", "CQRS", "Clean Architecture", "SOLID", "Microservices", "Clean Code"],
+        skills: ["C#", ".NET", "Angular", "TypeScript", "PostgreSQL", "SQL Server", "Web API", "Docker", "React", "Python", "Git", "Azure DevOps", "Agentes IA", "Clean Architecture", "CQRS", "SOLID", "Clean Code", "Agile", "Java", "Spring Boot", "Microservices", "TFS"],
         softSkills: ["Liderazgo Técnico", "Resolución de Problemas Críticos", "Visión de Negocio y Producto", "Metodologías Ágiles (Scrum/Kanban)", "Pensamiento Analítico", "Comunicación en Entornos Enterprise", "Optimización de Procesos", "Adaptabilidad Tecnológica"],
     },
 
     stats: [
-        { label: "Años Exp.", value: "3+" },
-        { label: "Proyectos", value: "10+" },
-        { label: "Tecnologías", value: "12+" },
-        { label: "Commits", value: "1k+" }
+        { label: "Proyectos en marcha", value: "3" },
+        { label: "Proyectos destacados", value: "4" },
+        { label: "Stack principal", value: ".NET+Angular" },
+        { label: "Base", value: "Getafe" }
     ],
 
     education: [
@@ -105,30 +105,41 @@ export const portfolioData = {
     projects: [
         {
             id: 1,
-            name: 'Portfolio React',
-            description: 'Portfolio profesional de alto rendimiento con estética Master Hub y micro-interacciones avanzadas.',
-            link: import.meta.env.VITE_GITHUB_URL_portfolio || '#',
-            tags: ['React', 'Vanilla CSS', 'Framer Motion']
+            name: 'Poor Collector',
+            status: '_en_construcción',
+            description: 'Tu colección Pokémon como una cartera de bolsa: valor en tiempo real, histórico de precios y comparación entre lo que pagaste y el mercado. En construcción, con roadmap público en issues.',
+            link: 'https://github.com/AngelL1TR0/poor-collector',
+            tags: ['.NET', 'Angular', 'PostgreSQL', 'TCGdex']
         },
         {
             id: 2,
-            name: 'PetFind',
-            description: 'Aplicación movil dedicada a encontrar mascotas para pasear juntas.',
-            link: import.meta.env.VITE_GITHUB_URL_pet || '#',
-            tags: ['Node.js', 'C#', 'PostgreSQL', 'TypeScript']
+            name: 'Wau',
+            status: '_en_construcción',
+            description: 'Paseos de mascotas con gente de confianza y profesionales: precios, reserva, mapa en directo y resumen del paseo con fotos. En construcción, con roadmap público en issues.',
+            link: 'https://github.com/AngelL1TR0/wau',
+            tags: ['.NET', 'Angular', 'Leaflet', 'OpenStreetMap']
         },
         {
             id: 3,
-            name: 'TerminalResults',
-            description: 'Aplicación para mostrar resultados de futbol en la terminal como antiguamente lo hacia el teletexto.',
-            link: import.meta.env.VITE_GITHUB_URL_terminal || '#',
-            tags: ['Python', 'Terminal', 'API REST', 'JSON']
+            name: 'Trnsprtr',
+            status: '_en_construcción',
+            description: 'Transporte público en tiempo real, empezando por Madrid y Getafe al 100 % antes de extenderse: llegadas, paradas, favoritos e incidencias. En construcción, con roadmap público en issues.',
+            link: 'https://github.com/AngelL1TR0/trnsprtr',
+            tags: ['.NET', 'Angular', 'Tiempo real', 'Madrid']
+        },
+        {
+            id: 4,
+            name: 'TerminalResult',
+            status: '_publicado',
+            description: 'Teletexto deportivo en tu terminal: resultados en directo con Python y Rich, como el teletexto de antes pero en consola.',
+            link: 'https://github.com/AngelL1TR0/TerminalResult',
+            tags: ['Python', 'Rich', 'Terminal', 'API REST']
         },
     ],
 
     socialLinks: [
-        { name: 'GitHub', url: import.meta.env.VITE_GITHUB_URL || '#', icon: '→' },
-        { name: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL || '#', icon: '→' },
+        { name: 'GitHub', url: import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0', icon: '→' },
+        { name: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-84720a259/', icon: '→' },
     ],
 
 };
