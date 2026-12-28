@@ -16,7 +16,7 @@ export const portfolioData = {
     stats: [
         { label: "Proyectos en marcha", value: "3" },
         { label: "Proyectos destacados", value: "4" },
-        { label: "Stack principal", value: ".NET+Angular" },
+        { label: "Stack principal", value: ".NET·Angular" },
         { label: "Base", value: "Getafe" }
     ],
 
@@ -139,7 +139,7 @@ export const portfolioData = {
 
     socialLinks: [
         { name: 'GitHub', url: import.meta.env.VITE_GITHUB_URL || 'https://github.com/AngelL1TR0', icon: '→' },
-        { name: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-84720a259/', icon: '→' },
+        { name: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/angel-torija-sanchez-jara-84720a259/', icon: '→' },
     ],
 
 };

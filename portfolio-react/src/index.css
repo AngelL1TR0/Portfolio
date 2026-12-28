@@ -264,10 +264,18 @@ h2 {
 .stat-box {
   background: var(--bg-secondary);
   border: 1px solid var(--glass-border);
-  padding: 1.2rem;
+  padding: 1.2rem 0.6rem;
   border-radius: 8px;
   text-align: center;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  container-type: inline-size;
+  height: 100%;
+}
+
+.stat-box h3 {
+  font-size: clamp(1rem, 13cqi, 1.75rem);
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .stat-box:hover {
